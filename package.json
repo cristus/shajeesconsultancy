@@ -1,0 +1,14 @@
+{
+  "name": "shajees-consultancy",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Static website for Shajees Consultancy (Sadiqaziz LTD)",
+  "scripts": {
+    "build": "node build.js",
+    "serve": "node build.js && npx --yes serve public -l 4321",
+    "deploy": "node build.js && wrangler pages deploy --project-name shajees-consultancy --branch main --commit-dirty=true"
+  },
+  "devDependencies": {
+    "wrangler": "^4.149.0"
+  }
+}
