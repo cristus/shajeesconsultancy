@@ -2,7 +2,7 @@
 const fs = require("fs");
 const path = require("path");
 const site = require("./src/site");
-const { categories, services } = require("./src/services");
+const { categories, services, hiddenServices } = require("./src/services");
 const { icon, flags } = require("./src/icons");
 
 // ARTIFACT=1 builds a preview copy for claude.ai (no embedded map, home page at home.html).
@@ -248,8 +248,9 @@ const pageHero = (crumbs, inner, side = "") => `<section class="hero page-hero${
 
 // ---------- Pages ----------
 function homePage() {
-  const featured = ["indian-passport-renewal", "newborn-indian-passport", "indian-birth-registration", "indian-pcc", "ilr-application", "schengen-visa"]
-    .map((slug) => services.find((s) => s.slug === slug));
+  const featured = ["indian-passport-renewal", "newborn-indian-passport", "indian-birth-registration", "indian-pcc", "ilr-application", "fresh-oci"]
+    .map((slug) => services.find((s) => s.slug === slug))
+    .filter(Boolean);
   const generalFaqs = [
     ["Are official government fees included in your price?", "No. Our fees cover application preparation, document checks and support. Government, VFS, Home Office and other official fees are paid separately, and we tell you the exact amounts up front."],
     ["Do I need to visit your London office?", "No. Most of our clients are handled fully remotely over WhatsApp, phone and email. You are welcome to visit our Central London office at Great Portland Street by appointment."],
@@ -264,7 +265,7 @@ function homePage() {
   <div class="hero-shapes" aria-hidden="true"><span class="plane p1"></span><span class="plane p2"></span><span class="ring"></span><span class="rule"></span></div>
   <div class="wrap">
     <div class="hero-side">
-      <p>Trusted passport assistance for Indians in the UK: ${svc("indian-passport-renewal", "Indian passports")}, ${svc("fresh-oci", "OCI")}, ${svc("indian-birth-registration", "birth registration")}, ${svc("ilr-application", "ILR")}, ${svc("british-citizenship-child", "British citizenship")} and ${svc("visit-visa", "visas")}, prepared right first time.</p>
+      <p>Trusted passport assistance for Indians in the UK: ${svc("indian-passport-renewal", "Indian passports")}, ${svc("fresh-oci", "OCI")}, ${svc("indian-birth-registration", "birth registration")}, ${svc("ilr-application", "ILR")}, ${svc("british-citizenship-child", "British citizenship")} and ${svc("adult-visa-application", "visas")}, prepared right first time.</p>
     </div>
     <div class="hero-statement">
       <h1>Passport &amp; immigration services <em>in the UK</em></h1>
@@ -568,6 +569,8 @@ services.forEach((s) => writePage(`services/${s.slug}.html`, servicePage(s)));
 // Cloudflare Pages serves pages without the .html extension.
 const urls = ["", "services", "contact", "privacy", ...services.map((s) => `services/${s.slug}`)];
 write("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${site.url}/${u}</loc></url>`).join("\n")}\n</urlset>\n`);
+// Hidden services may still be linked or indexed: send their old addresses to the services page (temporary, so they can come back).
+if (!ARTIFACT && hiddenServices.length) write("_redirects", hiddenServices.map((s) => `/services/${s.slug} /services 302`).join("\n") + "\n");
 write("robots.txt", `User-agent: *\nAllow: /\nSitemap: ${site.url}/sitemap.xml\n`);
 
 console.log(`Built ${4 + services.length} pages → ${OUT}`);

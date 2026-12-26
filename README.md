@@ -30,10 +30,13 @@ https://shajees-consultancy.pages.dev was deleted on 2026-10-20.
 | Styles / palette colours | `src/assets/styles.css` |
 | Page templates | `build.js` |
 
-`price: null` shows **Price on request**. Set a number to show a fixed fee.
+`price: null` shows **Price on request**. Set a number to show a fixed fee. `priceAlt` lists tiers (e.g. Normal / Tatkal).
+
+`hidden: true` on a service takes it off the site (its page, menus, price list and sitemap) and redirects its old
+address to the services page. Delete the line to bring it back. Hidden now: UK Visit Visa, Schengen Visa.
 
 ## Before going live
-- [ ] Add prices for: Fresh OCI, NRI PAN, Dependent visa extension, British citizenship (child), British passport, ACRO, Surrender certificate
+- [ ] Add a price for: NRI PAN
 - [ ] Confirm the domain (`url`), social profile URLs, opening hours, and email in `src/site.js`
 - [ ] Add the ICO registration number and company number to the footer and privacy page
 - [ ] Choose a palette, set `defaultPalette`, and set `showPaletteSwitcher: false`

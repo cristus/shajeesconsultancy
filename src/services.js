@@ -1,5 +1,7 @@
 // Every service page is generated from this list.
 // price: number in GBP, or null to show "Price on request".
+// priceAlt: optional [label, price] tiers, listed on the price card and as separate rows in the price table.
+// hidden: true takes a service off the site (pages, menus, price list, sitemap) without deleting it.
 // Government / VFS / Home Office fees are always paid separately by the client.
 
 const categories = [
@@ -17,7 +19,8 @@ const services = [
     icon: "passport",
     name: "Indian Passport – Fresh, Renewal & Reissue",
     short: "Adult and minor Indian passport applications from the UK, handled end to end.",
-    price: 75,
+    price: 85,
+    priceAlt: [["Normal", 85], ["Tatkal", 100]],
     unit: "per applicant",
     turnaround: "Application prepared in 24–48 hours",
     intro:
@@ -48,7 +51,7 @@ const services = [
     faqs: [
       ["What is the difference between renewal and reissue?", "Both result in a new passport. 'Reissue' is the official term used for renewals and for cases such as damage, loss or a change in personal details. We confirm the right category for you during the free case check."],
       ["Do I need to visit VFS in person?", "Yes. Indian passport applications in the UK require an in-person visit to a VFS Global centre for document submission and biometrics."],
-      ["Are government and VFS fees included?", "No. Our £75 fee covers our service. Passport and VFS fees are paid separately and we will tell you the exact amount for your case."],
+      ["Are government and VFS fees included?", "No. Our fee (£85 normal, £100 Tatkal) covers our service. Passport and VFS fees are paid separately and we will tell you the exact amount for your case."],
       ["How long does it take to get the new passport?", "Processing times are set by the High Commission of India and vary by case. Normal applications commonly take a few weeks; we will keep you updated throughout."],
     ],
   },
@@ -58,7 +61,8 @@ const services = [
     icon: "baby",
     name: "Newborn Indian Passport",
     short: "First Indian passport for babies born in the UK to Indian parents.",
-    price: 75,
+    price: 85,
+    priceAlt: [["Normal", 85], ["Tatkal", 100]],
     unit: "per child",
     turnaround: "Application prepared in 24–48 hours",
     intro:
@@ -98,13 +102,13 @@ const services = [
     icon: "certificate",
     name: "Indian Birth Registration",
     short: "Register your UK-born child's birth with the High Commission of India.",
-    price: 50,
-    priceAlt: [["Child under 1 year", 50], ["Child over 1 year", 75]],
+    price: 75,
+    priceAlt: [["Child under 1 year", 75], ["Child over 1 year", 100]],
     unit: "per child",
     turnaround: "Application prepared in 24–48 hours",
     intro:
       "Children born abroad to Indian citizens should have their birth registered with the Indian mission. We prepare the application and supporting documents so it is right the first time.",
-    highlights: ["£50 for babies under 1 year", "£75 for children over 1 year (late registration)", "Often combined with first passport"],
+    highlights: ["£75 for babies under 1 year", "£100 for children over 1 year (late registration)", "Often combined with first passport"],
     whoFor: [
       ["Newborns", "Register within the first year to keep things simple."],
       ["Late registration", "Children over one year old — additional declarations are required."],
@@ -127,7 +131,7 @@ const services = [
       "Follow-up until the certificate is issued",
     ],
     faqs: [
-      ["Why does the price change after one year?", "Registering after the first birthday is treated as a late registration and needs additional declarations, so our fee is £75 instead of £50."],
+      ["Why does the price change after one year?", "Registering after the first birthday is treated as a late registration and needs additional declarations, so our fee is £100 instead of £75."],
       ["Is birth registration mandatory?", "It is strongly recommended for children of Indian citizens born abroad and is commonly required alongside the first Indian passport application."],
     ],
   },
@@ -137,7 +141,7 @@ const services = [
     icon: "document",
     name: "Indian Passport Surrender Certificate",
     short: "Surrender your Indian passport after becoming British and get your surrender certificate.",
-    price: null,
+    price: 150,
     unit: "per applicant",
     turnaround: "Application prepared in 24–48 hours",
     intro:
@@ -176,7 +180,7 @@ const services = [
     icon: "oci",
     name: "Fresh OCI Card Application",
     short: "New Overseas Citizen of India (OCI) card for British citizens of Indian origin.",
-    price: null,
+    price: 200,
     unit: "per applicant",
     turnaround: "Application prepared in 2–3 working days",
     intro:
@@ -253,7 +257,7 @@ const services = [
     icon: "shield",
     name: "Indian Police Clearance Certificate (PCC)",
     short: "Indian PCC applied for from the UK — for visas, ILR, citizenship or jobs abroad.",
-    price: 75,
+    price: 85,
     unit: "per applicant",
     turnaround: "Application prepared in 24–48 hours",
     intro:
@@ -290,7 +294,7 @@ const services = [
     icon: "home",
     name: "ILR (Indefinite Leave to Remain)",
     short: "Complete, step-by-step assistance with your Settlement / ILR application.",
-    price: 150,
+    price: 350,
     unit: "per application",
     turnaround: "Application prepared within 3–5 working days",
     intro:
@@ -329,7 +333,7 @@ const services = [
     icon: "family",
     name: "Dependent Visa Extension – Spouse & Children",
     short: "Extend your spouse's and children's dependant visas in line with your own.",
-    price: null,
+    price: 150,
     unit: "per applicant",
     turnaround: "Application prepared within 3–5 working days",
     intro:
@@ -367,7 +371,7 @@ const services = [
     icon: "baby",
     name: "Newborn Dependent Visa",
     short: "Dependant visa for babies born in the UK, including appointment booking.",
-    price: 100,
+    price: 200,
     unit: "per child",
     turnaround: "Application prepared within 2–3 working days",
     intro:
@@ -438,6 +442,7 @@ const services = [
   },
   {
     slug: "visit-visa",
+    hidden: true, // off the site for now; delete this line to bring it back
     category: "uk",
     icon: "plane",
     name: "UK Visit Visa Application",
@@ -480,7 +485,7 @@ const services = [
     icon: "crown",
     name: "British Citizenship for UK-born Children (Naturalisation)",
     short: "Register your UK-born child as a British citizen and obtain the certificate.",
-    price: null,
+    price: 200,
     unit: "per child",
     turnaround: "Application prepared within 3–5 working days",
     intro:
@@ -519,7 +524,7 @@ const services = [
     icon: "passport",
     name: "British Passport Application",
     short: "First British passports for adults and children, plus renewals.",
-    price: null,
+    price: 150,
     unit: "per applicant",
     turnaround: "Application prepared in 1–2 working days",
     intro:
@@ -557,7 +562,7 @@ const services = [
     icon: "shield",
     name: "ACRO Police Certificate (UK)",
     short: "UK police certificate from ACRO for visas, emigration and residency abroad.",
-    price: null,
+    price: 150,
     unit: "per applicant",
     turnaround: "Application prepared in 24–48 hours",
     intro:
@@ -589,6 +594,7 @@ const services = [
   },
   {
     slug: "schengen-visa",
+    hidden: true, // off the site for now; delete this line to bring it back
     category: "travel",
     icon: "eu",
     name: "Schengen Visa",
@@ -627,4 +633,11 @@ const services = [
   },
 ];
 
-module.exports = { categories, services };
+// Hidden services are left out everywhere; a category with nothing left to show is dropped too.
+const visible = services.filter((s) => !s.hidden);
+
+module.exports = {
+  categories: categories.filter((c) => visible.some((s) => s.category === c.id)),
+  services: visible,
+  hiddenServices: services.filter((s) => s.hidden),
+};
